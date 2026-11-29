@@ -5,9 +5,11 @@ title: "Ramsey Blueprint: PureKernel and NativeVerified Certificate Verification
 authors:
   - family-names: "Arıca"
     given-names: "Alihan"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-11-29
 license: MIT
+repository-code: "https://github.com/alihanarica/ramsey-blueprint"
+url: "https://github.com/alihanarica/ramsey-blueprint"
 keywords:
   - Ramsey theory
   - Lean 4
@@ -17,5 +19,4 @@ keywords:
 abstract: >-
   Reproducible verification of classical Ramsey upper bounds with separated
   pure-kernel and explicitly native Lean trust bases, plus independent cake_lpr
-  certificate checks. No new Ramsey bound is claimed. Citation and licensing
-  metadata are release drafts for owner review before public upload.
+  certificate checks. No new Ramsey bound is claimed.

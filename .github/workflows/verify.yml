@@ -1,0 +1,40 @@
+name: verify
+
+# Rebuilds everything from a clean copy and re-checks every certificate,
+# exactly as README "One-command verification" describes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Lean 4.16.0 and cake_lpr
+        run: |
+          bash setup/install-lean.sh
+          bash setup/install-cake-lpr.sh
+
+      - name: Report Landlock ABI
+        run: python3 -c "import ctypes; print('Landlock ABI', ctypes.CDLL(None).syscall(444, None, 0, 1))"
+
+      - name: One-command verification (Landlock required)
+        run: |
+          export PATH="$HOME/.local/share/ramsey-blueprint/bin:$PATH"
+          python3 scripts/verify_release.py --output "$RUNNER_TEMP/verification"
+
+      - name: Keep the verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: ${{ runner.temp }}/verification
+          if-no-files-found: ignore

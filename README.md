@@ -1,6 +1,20 @@
 # Ramsey Blueprint v1.0
 
+[![verify](https://github.com/alihanarica/ramsey-blueprint/actions/workflows/verify.yml/badge.svg)](https://github.com/alihanarica/ramsey-blueprint/actions/workflows/verify.yml) [![release](https://img.shields.io/github/v/release/alihanarica/ramsey-blueprint)](https://github.com/alihanarica/ramsey-blueprint/releases) [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A reproducible Lean 4 certificate-verification example with explicitly separated **PureKernel**, **NativeVerified**, and external **CakeML `cake_lpr`** checks.
+
+## In plain words
+
+When a search program says "there is no counterexample", should you believe it? Large search programs can have bugs. This project shows the alternative: the search result is turned into a **certificate**, and two independent, formally verified checkers must accept it, the Lean 4 proof kernel and the CakeML checker `cake_lpr`. One command rebuilds everything from scratch in a sandboxed copy and checks every certificate again, so nobody has to trust the original search, or the author.
+
+**The maths, briefly.** Color every connection between n points red or blue. Ramsey's theorem says that once n is large enough, a group whose connections are all one color cannot be avoided. With 5 points you can still avoid a one-color triangle; with 6 points you cannot, however you color. That is R(3,3) = 6. This repository re-proves that bound and two larger classical ones, R(3,4) ≤ 9 and R(4,4) ≤ 18, where the case analysis is far too large to check by hand.
+
+![R(3,3) = 6: a 5-point coloring with no one-color triangle, and a 6-point coloring that cannot avoid one](docs/images/r33-explained.svg)
+
+![Output of scripts/verify_release.py: four clean Lean builds, axiom checks, 13 cake_lpr certificates accepted, negative control rejected, PASS](docs/images/verify-release-pass.png)
+
+*Actual output of the one-command verifier, re-run on 29 Nov 2026 in a clean Linux x86_64 VM (Lean 4.16.0, `cake_lpr` commit 033aad5, Landlock ABI 7) before publication. The `verify` badge above repeats the same run on GitHub Actions for every change.*
 
 ## English summary
 
@@ -107,4 +121,13 @@ The scripts install into a user-controlled prefix, never system directories; rev
 - `setup/`: pinned reference installers. Internet is needed only for installation, not verification.
 - `MANIFEST.json`: all immutable release-member SHA-256 values, excluding its own recursive hash.
 
-Project owner and citation author: **Alihan Arıca (2026)**. `CITATION.cff` is a release citation draft without an invented repository URL or DOI. `LICENSE` is the requested MIT draft; the owner should confirm redistribution rights before public upload. This package is GitHub-ready but has **not** been uploaded to a remote repository or assigned a DOI/tag by this build.
+Project owner and citation author: **Alihan Arıca (2026)**. Released under the MIT license (`LICENSE`); upstream tools keep their own licenses. No DOI has been assigned.
+
+## Releases
+
+- **v1.0.0**: the unmodified release archive (88 files, archive SHA-256 `800d4b672ff285bb852ed1078b2d6e04c938afd701b588028b131715b99fda55`).
+- **v1.0.1**: adds the plain-language introduction and images to this README, the repository URL in `CITATION.cff`, and the GitHub Actions `verify` workflow; `MANIFEST.json` is updated for the two changed files. No Lean module, certificate or script changed.
+
+Files under `docs/images/` and `.github/` are presentation and CI files outside `MANIFEST.json`; the verifier copies only manifest members into its clean build root.
+
+If `elan` cannot reach its toolchain server in a restricted network, the official `lean-4.16.0-linux.tar.zst` from the Lean 4 GitHub release works as well: unpack it and pass `--lake /path/to/lean-4.16.0-linux/bin/lake`.
