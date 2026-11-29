@@ -1,0 +1,6 @@
+name = "ramsey-blueprint"
+version = "0.1.0"
+defaultTargets = ["RamseyBlueprint"]
+
+[[lean_lib]]
+name = "RamseyBlueprint"

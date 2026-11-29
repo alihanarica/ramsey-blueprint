@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\providecommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\providecommand{\leanok}{}
+\providecommand{\uses}[1]{}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{Ramsey Blueprint v1.0: explicit verification trust boundaries}
+\author{Alihan Arıca}
+\date{2026}
+\maketitle
+These are verified re-derivations of classical bounds, not new Ramsey records.
+\section{N1--N6: the accepted certificate chain}
+\begin{definition}[N1: mathematical specification]
+\lean{RamseyBlueprint.Ramsey33UpperBound} and
+\lean{RamseyBlueprint.RamseyUpperBound} quantify over undirected edge colorings
+and the appropriate monochromatic clique alternative.
+\end{definition}
+\begin{lemma}[N2: CNF bridge]
+\lean{RamseyBlueprint.cnf_unsat_implies_ramsey33} transfers unsatisfiability
+to the mathematical Ramsey statement. General encodings and soundness bridges
+are in \lean{RamseyBlueprint.GeneralEncoding}.
+\end{lemma}
+\begin{lemma}[N3: proved symmetry reduction]
+\lean{RamseyBlueprint.sym_break_equisat} handles the small symmetric example.
+\lean{RamseyBlueprint.sym_zero_order_unsat_implies_ramsey} supplies the
+proved root-neighbor-order bridge for the general instances. No unjustified
+color exchange is used for asymmetric targets.
+\end{lemma}
+\begin{theorem}[N4: certificate soundness]
+\lean{RamseyBlueprint.lrat_verifier_sound} and
+\lean{RamseyBlueprint.LRATv3.verifier_sound} connect successful RUP checking
+to CNF unsatisfiability. The accepted fragment has positive RUP hints and deletions;
+unsupported RAT features are not silently accepted.
+\end{theorem}
+\begin{lemma}[N5: checked certificate execution]
+\lean{RamseyBlueprint.cert_checks} is kernel-reduced. The PureKernel extension
+checks literal formula equality, leaf basis membership and each small trace
+by kernel reduction, not native evaluation.
+\end{lemma}
+\begin{theorem}[N6: accepted classical upper bounds]
+\lean{RamseyBlueprint.ramsey33_le_6} proves $R(3,3)\le6$.
+\lean{RamseyBlueprint.ramsey34_le_9} proves $R(3,4)\le9$.
+Both use only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\end{theorem}
+\section{PureKernel and complete CubeCover}
+\lean{RamseyBlueprint.cubeTree_unsat_sound} proves binary-tree coverage by
+structural induction, with no axioms. Each split has both Boolean branches.
+\lean{RamseyBlueprint.unsat_of_subCNF} transports a checked leaf basis to
+its full cube formula. The accepted tree has eleven leaves at depths three or
+four, ten different decision edges across paths, and 236 RUP additions total.
+It is not a fixed four-edge, sixteen-cube partition. Exact formula equality
+and basis membership prevent substituting an unrelated CNF.
+\section{Separate NativeVerified lane and external checking}
+\lean{RamseyBlueprint.NativeVerified.ramsey44_le_18} proves $R(4,4)\le18$
+with the three standard axioms \emph{plus}
+\lean{Lean.ofReduceBool}. Proved stack-safe parser/compiler rewrites preserve
+the protected logical checker expression, but do not remove native evaluation
+from its trust base. PureKernel does not import this lane.
+
+Thirteen external CNF/LRAT pairs are cross-checked by pinned CakeML
+\texttt{cake\_lpr}. Acceptance requires exit zero and the exact line
+\texttt{s VERIFIED UNSAT}; a genuinely SAT negative control is rejected.
+This operational cross-check is not a Lean theorem discharging
+\lean{Lean.ofReduceBool}. Stage 3A--3C found no new open bound and supplied
+no new Lean theorem. This TeX blueprint is explanatory source; compilation
+of it is not part of the Lean acceptance gate.
+\end{document}

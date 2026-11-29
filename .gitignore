@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+*.pyc
+verification/
+.tools/
+_verification/
+_home/
+_tmp/
+_cache/

@@ -1,0 +1,133 @@
+import RamseyBlueprint.PureKernel.R34Formula
+import RamseyBlueprint.SubCNF
+import RamseyBlueprint.LRATv3
+import RamseyBlueprint.PureKernel.R34Leaf_6
+
+namespace RamseyBlueprint.PureKernel
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def r34Leaf7Formula : CNF := [[⟨16, false⟩],
+[⟨33, true⟩],
+[⟨62, false⟩]] ++ r34Formula
+
+def r34Leaf7Basis : CNF := [[⟨16, false⟩],
+[⟨33, true⟩],
+[⟨62, false⟩],
+[⟨3, false⟩, ⟨2, true⟩],
+[⟨4, false⟩, ⟨3, true⟩],
+[⟨5, false⟩, ⟨4, true⟩],
+[⟨6, false⟩, ⟨5, true⟩],
+[⟨7, false⟩, ⟨6, true⟩],
+[⟨8, false⟩, ⟨7, true⟩],
+[⟨9, false⟩, ⟨8, true⟩],
+[⟨2, false⟩, ⟨3, false⟩, ⟨12, false⟩],
+[⟨2, false⟩, ⟨4, false⟩, ⟨13, false⟩],
+[⟨2, false⟩, ⟨5, false⟩, ⟨14, false⟩],
+[⟨2, false⟩, ⟨6, false⟩, ⟨15, false⟩],
+[⟨2, false⟩, ⟨8, false⟩, ⟨17, false⟩],
+[⟨2, false⟩, ⟨9, false⟩, ⟨18, false⟩],
+[⟨3, false⟩, ⟨4, false⟩, ⟨22, false⟩],
+[⟨3, false⟩, ⟨5, false⟩, ⟨23, false⟩],
+[⟨3, false⟩, ⟨6, false⟩, ⟨24, false⟩],
+[⟨3, false⟩, ⟨7, false⟩, ⟨25, false⟩],
+[⟨3, false⟩, ⟨8, false⟩, ⟨26, false⟩],
+[⟨3, false⟩, ⟨9, false⟩, ⟨27, false⟩],
+[⟨4, false⟩, ⟨5, false⟩, ⟨32, false⟩],
+[⟨4, false⟩, ⟨6, false⟩, ⟨33, false⟩],
+[⟨13, false⟩, ⟨15, false⟩, ⟨33, false⟩],
+[⟨14, false⟩, ⟨15, false⟩, ⟨42, false⟩],
+[⟨14, false⟩, ⟨17, false⟩, ⟨44, false⟩],
+[⟨15, false⟩, ⟨17, false⟩, ⟨53, false⟩],
+[⟨15, false⟩, ⟨18, false⟩, ⟨54, false⟩],
+[⟨17, false⟩, ⟨18, false⟩, ⟨72, false⟩],
+[⟨23, false⟩, ⟨24, false⟩, ⟨42, false⟩],
+[⟨23, false⟩, ⟨25, false⟩, ⟨43, false⟩],
+[⟨23, false⟩, ⟨26, false⟩, ⟨44, false⟩],
+[⟨24, false⟩, ⟨25, false⟩, ⟨52, false⟩],
+[⟨24, false⟩, ⟨26, false⟩, ⟨53, false⟩],
+[⟨24, false⟩, ⟨27, false⟩, ⟨54, false⟩],
+[⟨25, false⟩, ⟨27, false⟩, ⟨63, false⟩],
+[⟨26, false⟩, ⟨27, false⟩, ⟨72, false⟩],
+[⟨32, false⟩, ⟨33, false⟩, ⟨42, false⟩],
+[⟨32, false⟩, ⟨34, false⟩, ⟨43, false⟩],
+[⟨32, false⟩, ⟨35, false⟩, ⟨44, false⟩],
+[⟨32, false⟩, ⟨36, false⟩, ⟨45, false⟩],
+[⟨33, false⟩, ⟨34, false⟩, ⟨52, false⟩],
+[⟨33, false⟩, ⟨35, false⟩, ⟨53, false⟩],
+[⟨33, false⟩, ⟨36, false⟩, ⟨54, false⟩],
+[⟨34, false⟩, ⟨36, false⟩, ⟨63, false⟩],
+[⟨35, false⟩, ⟨36, false⟩, ⟨72, false⟩],
+[⟨42, false⟩, ⟨43, false⟩, ⟨52, false⟩],
+[⟨42, false⟩, ⟨44, false⟩, ⟨53, false⟩],
+[⟨43, false⟩, ⟨45, false⟩, ⟨63, false⟩],
+[⟨44, false⟩, ⟨45, false⟩, ⟨72, false⟩],
+[⟨52, false⟩, ⟨54, false⟩, ⟨63, false⟩],
+[⟨53, false⟩, ⟨54, false⟩, ⟨72, false⟩],
+[⟨2, true⟩, ⟨6, true⟩, ⟨7, true⟩, ⟨15, true⟩, ⟨16, true⟩, ⟨52, true⟩],
+[⟨2, true⟩, ⟨7, true⟩, ⟨8, true⟩, ⟨16, true⟩, ⟨17, true⟩, ⟨62, true⟩],
+[⟨3, true⟩, ⟨7, true⟩, ⟨8, true⟩, ⟨25, true⟩, ⟨26, true⟩, ⟨62, true⟩],
+[⟨4, true⟩, ⟨5, true⟩, ⟨7, true⟩, ⟨32, true⟩, ⟨34, true⟩, ⟨43, true⟩],
+[⟨4, true⟩, ⟨5, true⟩, ⟨8, true⟩, ⟨32, true⟩, ⟨35, true⟩, ⟨44, true⟩],
+[⟨4, true⟩, ⟨7, true⟩, ⟨8, true⟩, ⟨34, true⟩, ⟨35, true⟩, ⟨62, true⟩],
+[⟨4, true⟩, ⟨7, true⟩, ⟨9, true⟩, ⟨34, true⟩, ⟨36, true⟩, ⟨63, true⟩],
+[⟨4, true⟩, ⟨8, true⟩, ⟨9, true⟩, ⟨35, true⟩, ⟨36, true⟩, ⟨72, true⟩],
+[⟨5, true⟩, ⟨6, true⟩, ⟨7, true⟩, ⟨42, true⟩, ⟨43, true⟩, ⟨52, true⟩],
+[⟨5, true⟩, ⟨6, true⟩, ⟨8, true⟩, ⟨42, true⟩, ⟨44, true⟩, ⟨53, true⟩],
+[⟨5, true⟩, ⟨6, true⟩, ⟨9, true⟩, ⟨42, true⟩, ⟨45, true⟩, ⟨54, true⟩],
+[⟨5, true⟩, ⟨7, true⟩, ⟨8, true⟩, ⟨43, true⟩, ⟨44, true⟩, ⟨62, true⟩],
+[⟨5, true⟩, ⟨7, true⟩, ⟨9, true⟩, ⟨43, true⟩, ⟨45, true⟩, ⟨63, true⟩],
+[⟨5, true⟩, ⟨8, true⟩, ⟨9, true⟩, ⟨44, true⟩, ⟨45, true⟩, ⟨72, true⟩],
+[⟨6, true⟩, ⟨7, true⟩, ⟨8, true⟩, ⟨52, true⟩, ⟨53, true⟩, ⟨62, true⟩],
+[⟨6, true⟩, ⟨7, true⟩, ⟨9, true⟩, ⟨52, true⟩, ⟨54, true⟩, ⟨63, true⟩],
+[⟨6, true⟩, ⟨8, true⟩, ⟨9, true⟩, ⟨53, true⟩, ⟨54, true⟩, ⟨72, true⟩],
+[⟨7, true⟩, ⟨8, true⟩, ⟨9, true⟩, ⟨62, true⟩, ⟨63, true⟩, ⟨72, true⟩],
+[⟨12, true⟩, ⟨13, true⟩, ⟨14, true⟩, ⟨22, true⟩, ⟨23, true⟩, ⟨32, true⟩],
+[⟨12, true⟩, ⟨13, true⟩, ⟨16, true⟩, ⟨22, true⟩, ⟨25, true⟩, ⟨34, true⟩],
+[⟨12, true⟩, ⟨13, true⟩, ⟨17, true⟩, ⟨22, true⟩, ⟨26, true⟩, ⟨35, true⟩],
+[⟨12, true⟩, ⟨13, true⟩, ⟨18, true⟩, ⟨22, true⟩, ⟨27, true⟩, ⟨36, true⟩],
+[⟨12, true⟩, ⟨14, true⟩, ⟨15, true⟩, ⟨23, true⟩, ⟨24, true⟩, ⟨42, true⟩],
+[⟨12, true⟩, ⟨15, true⟩, ⟨16, true⟩, ⟨24, true⟩, ⟨25, true⟩, ⟨52, true⟩],
+[⟨12, true⟩, ⟨15, true⟩, ⟨17, true⟩, ⟨24, true⟩, ⟨26, true⟩, ⟨53, true⟩],
+[⟨12, true⟩, ⟨15, true⟩, ⟨18, true⟩, ⟨24, true⟩, ⟨27, true⟩, ⟨54, true⟩],
+[⟨13, true⟩, ⟨14, true⟩, ⟨16, true⟩, ⟨32, true⟩, ⟨34, true⟩, ⟨43, true⟩],
+[⟨13, true⟩, ⟨14, true⟩, ⟨17, true⟩, ⟨32, true⟩, ⟨35, true⟩, ⟨44, true⟩],
+[⟨13, true⟩, ⟨16, true⟩, ⟨17, true⟩, ⟨34, true⟩, ⟨35, true⟩, ⟨62, true⟩],
+[⟨13, true⟩, ⟨16, true⟩, ⟨18, true⟩, ⟨34, true⟩, ⟨36, true⟩, ⟨63, true⟩],
+[⟨13, true⟩, ⟨17, true⟩, ⟨18, true⟩, ⟨35, true⟩, ⟨36, true⟩, ⟨72, true⟩],
+[⟨22, true⟩, ⟨23, true⟩, ⟨26, true⟩, ⟨32, true⟩, ⟨35, true⟩, ⟨44, true⟩],
+[⟨22, true⟩, ⟨23, true⟩, ⟨27, true⟩, ⟨32, true⟩, ⟨36, true⟩, ⟨45, true⟩],
+[⟨22, true⟩, ⟨26, true⟩, ⟨27, true⟩, ⟨35, true⟩, ⟨36, true⟩, ⟨72, true⟩]]
+
+def r34Leaf7Proof : LRATv3.Proof := [.add 88 [⟨9, false⟩, ⟨72, false⟩] [1,2,3,10,9,8,7,6,5,4,11,12,13,14,15,16,17,18,19,20,21,22,23,24],
+.add 89 [⟨6, false⟩] [1,2,3,7,6,5,4,11,12,13,14,17,18,19,23,24],
+.add 90 [⟨5, false⟩] [1,2,3,6,5,4,11,12,13,17,18,23,24,8,9,10,72],
+.add 91 [⟨42, true⟩, ⟨54, true⟩, ⟨52, true⟩, ⟨63, false⟩, ⟨9, true⟩] [1,2,3,89,8,9,68,44,90,62,50,64],
+.add 92 [⟨14, true⟩, ⟨42, false⟩, ⟨52, true⟩] [1,2,3,39,89,8,9,10,68,44,49,90,58,5,4,11,12,17,65,72,31,32,73,77,28,74,81],
+.add 93 [⟨23, false⟩, ⟨42, false⟩, ⟨52, true⟩] [1,2,3,31,39,89,8,9,10,68,44,49,90,58,5,4,11,12,17,65,32,73,77,26,28,74,81],
+.add 94 [⟨52, true⟩, ⟨63, false⟩, ⟨72, false⟩] [1,2,3,88,89,8,9,68,44,53,90,91,39,49,58,5,4,11,12,17,65,50,92,26,93,85,35,38,77,79,30,82,46,86],
+.add 95 [⟨42, false⟩, ⟨63, false⟩, ⟨72, false⟩] [1,2,3,39,88,89,8,9,90,94,43,48,52,57,5,4,11,12,17,65,49,51,73,34,37,80,26,27,78,33,79,82,47,86],
+.add 96 [⟨63, false⟩, ⟨72, false⟩] [1,2,3,88,89,8,9,90,94,43,52,95,64,50,51,63,44,59,5,4,11,12,17,65],
+.add 97 [⟨43, true⟩, ⟨72, false⟩] [1,2,3,88,89,8,9,90,65,51,66,94,43,52,64,39,49,57,5,4,11,12,17,73,34,37,80,26,27,78,33,79,82,47,86],
+.add 98 [⟨52, false⟩, ⟨44, false⟩, ⟨72, false⟩] [1,2,3,43,51,88,89,8,9,90,96,66,48,64,45,53,60,5,4,11,12,17,73,32,34,83,29,30,76,78,38,82,41,86],
+.add 99 [⟨52, true⟩, ⟨72, false⟩] [1,2,3,88,89,8,9,68,44,53,69,90,91,39,49,58,5,4,11,12,17,65,50,92,26,93,85,35,38,77,79,30,82,46,86],
+.del [6,7,13,14,15,16,18,19,20,21,22,23,24,26,31,39,41,46,47,51,57,58,60,66,69,78,81,91,92,93,94,95],
+.add 100 [⟨72, false⟩] [1,2,3,88,89,8,9,90,96,97,99,43,48,98,63,44,53,59,5,4,11,12,17,64,73,32,34,82,28,30,76,79,38,83,42,85],
+.add 101 [⟨44, true⟩] [1,2,3,89,8,9,10,90,65,100,67,50,71],
+.add 102 [⟨52, false⟩] [1,2,3,43,89,8,9,10,90,100,71,52,70,44,59,5,4,11,12,17,73,34,37,82,28,79,101,27,49,64,50,76,33,80,42,87],
+.add 103 [⟨23, false⟩] [1,2,3,89,8,9,10,90,100,71,101,33,102,68,44,49,62,32,50,56,4,11,64,45,61,12,17,73,40,74,27,28,77,36,75,87],
+.add 104 [⟨15, true⟩, ⟨24, true⟩] [1,2,3,89,8,9,10,90,100,71,101,102,54,68,44,49,62,50,64,45,61,5,11,12,17,77,32,37,75,76,27,74,82,40,86],
+.add 105 [⟨15, false⟩] [1,2,3,25,89,8,9,10,90,100,71,101,102,68,28,44,49,55,62,50,64,29,45,61,5,11,17,74,33,35,75,37,73,40,72,84],
+.del [25,28,29,30,32,33,34,37,38,42,43,48,52,53,54,55,56,59,63,65,67,70,76,77,79,80,82,83,84,85,86,88,96,97,98,99],
+.add 106 [] [1,2,3,89,8,9,10,90,100,71,101,102,68,44,49,62,50,64,45,61,5,4,11,12,17,103,105,104,35,36,74,27,72,40,73,75,87]]
+
+theorem r34Leaf7BasisIncluded : subCNFCheck r34Leaf7Basis r34Leaf7Formula = true := by decide
+
+theorem r34Leaf7Checks : Unsatisfiable r34Leaf7Basis :=
+  LRATv3.verifier_sound _ r34Leaf7Proof (by decide)
+
+theorem r34Leaf7Unsat : Unsatisfiable r34Leaf7Formula :=
+  unsat_of_subCNF _ _ r34Leaf7BasisIncluded r34Leaf7Checks
+
+end RamseyBlueprint.PureKernel
