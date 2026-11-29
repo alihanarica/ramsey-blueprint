@@ -6,9 +6,9 @@ A reproducible Lean 4 certificate-verification example with explicitly separated
 
 ## In plain words
 
-When a search program says "there is no counterexample", should you believe it? Large search programs can have bugs. This project shows the alternative: the search result is turned into a **certificate**, and two independent, formally verified checkers must accept it, the Lean 4 proof kernel and the CakeML checker `cake_lpr`. One command rebuilds everything from scratch in a sandboxed copy and checks every certificate again, so nobody has to trust the original search, or the author.
+A Ramsey upper bound says that every red–blue coloring of the edges of a complete graph of a given size contains a red clique or a blue clique of the specified sizes. This project reproduces three classical upper bounds. Lean checks the proofs for R(3,3) ≤ 6 and R(3,4) ≤ 9 using the standard axioms listed below. The R(4,4) ≤ 18 proof also uses `Lean.ofReduceBool`. The external CakeML checker separately validates the supplied SAT certificates.
 
-**The maths, briefly.** Color every connection between n points red or blue. Ramsey's theorem says that once n is large enough, a group whose connections are all one color cannot be avoided. With 5 points you can still avoid a one-color triangle; with 6 points you cannot, however you color. That is R(3,3) = 6. This repository re-proves that bound and two larger classical ones, R(3,4) ≤ 9 and R(4,4) ≤ 18, where the case analysis is far too large to check by hand.
+The first illustration shows why six vertices suffice for a monochromatic triangle. The theorem formalized in this repository is the upper bound R(3,3) ≤ 6.
 
 ![R(3,3) = 6: a 5-point coloring with no one-color triangle, and a 6-point coloring that cannot avoid one](docs/images/r33-explained.svg)
 
@@ -58,7 +58,7 @@ Names below are fully qualified. “Standard” means exactly `propext`, `Classi
 | R(3,4) ≤ 9 | `RamseyBlueprint.ramsey34_le_9 : RamseyBlueprint.RamseyUpperBound 3 4 9` | Standard |
 | R(4,4) ≤ 18 | `RamseyBlueprint.NativeVerified.ramsey44_le_18 : RamseyBlueprint.RamseyUpperBound 4 4 18` | Standard **plus `Lean.ofReduceBool`** |
 
-`cubeTree_unsat_sound` is axiom-free. No accepted theorem uses `sorryAx`. NativeVerified is not imported by Main, Stage2B or PureKernel. All copied Lean modules and the two project configuration files retain their approved bytes; `SOURCE_PROVENANCE.json` records the exact hashes. The preserved lakefile has historical package version 0.1.0; **release** version is v1.0.0 in this README and CITATION.cff. It was deliberately not silently edited.
+`cubeTree_unsat_sound` is axiom-free. No accepted theorem uses `sorryAx`. NativeVerified is not imported by Main, Stage2B or PureKernel. All copied Lean modules and the two project configuration files retain their approved bytes; `SOURCE_PROVENANCE.json` records the exact hashes. The preserved lakefile has historical package version 0.1.0; the repository release and its citation metadata use independent versioning.
 
 ## One-command verification
 
@@ -128,6 +128,6 @@ Project owner and citation author: **Alihan Arıca (2026)**. Released under the 
 - **v1.0.0**: the unmodified release archive (88 files, archive SHA-256 `800d4b672ff285bb852ed1078b2d6e04c938afd701b588028b131715b99fda55`).
 - **v1.0.1**: adds the plain-language introduction and images to this README, the repository URL in `CITATION.cff`, and the GitHub Actions `verify` workflow; `MANIFEST.json` is updated for the two changed files. No Lean module, certificate or script changed.
 
-Files under `docs/images/` and `.github/` are presentation and CI files outside `MANIFEST.json`; the verifier copies only manifest members into its clean build root.
+The [AI assistance disclosure](AI_USE.md), illustrations under `docs/images/`, and CI files under `.github/` sit outside `MANIFEST.json`. The verifier copies only manifest members into its clean build root.
 
 If `elan` cannot reach its toolchain server in a restricted network, the official `lean-4.16.0-linux.tar.zst` from the Lean 4 GitHub release works as well: unpack it and pass `--lake /path/to/lean-4.16.0-linux/bin/lake`.
