@@ -6,9 +6,15 @@ A reproducible Lean 4 certificate-verification example with explicitly separated
 
 ## In plain words
 
-A Ramsey upper bound says that every red–blue coloring of the edges of a complete graph of a given size contains a red clique or a blue clique of the specified sizes. This project reproduces three classical upper bounds. Lean checks the proofs for R(3,3) ≤ 6 and R(3,4) ≤ 9 using the standard axioms listed below. The R(4,4) ≤ 18 proof also uses `Lean.ofReduceBool`. The external CakeML checker separately validates the supplied SAT certificates.
+Color every line between n points red or blue. Ramsey's theorem says that once n is large enough, a group whose lines all have one color cannot be avoided. This repository re-checks three known bounds of this kind by computer: R(3,3) ≤ 6, R(3,4) ≤ 9 and R(4,4) ≤ 18. It does not claim a new result.
 
-The first illustration shows why six vertices suffice for a monochromatic triangle. The theorem formalized in this repository is the upper bound R(3,3) ≤ 6.
+The larger cases are far too big to check by hand, so each proof is a certificate that a machine checks:
+
+- **R(3,3) and R(3,4):** checked by the Lean 4 kernel using only Lean's standard axioms.
+- **R(4,4):** checked in Lean with one extra trusted step, compiled evaluation (`Lean.ofReduceBool`).
+- **Second opinion:** the formally verified CakeML checker `cake_lpr` separately accepts the SAT certificates.
+
+One command rebuilds and re-checks everything from scratch in a sandbox. The picture shows the smallest case: 5 points can avoid a one-color triangle, 6 cannot.
 
 ![R(3,3) = 6: a 5-point coloring with no one-color triangle, and a 6-point coloring that cannot avoid one](docs/images/r33-explained.svg)
 
